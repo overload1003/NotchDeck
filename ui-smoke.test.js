@@ -2,6 +2,9 @@
 const {app,BrowserWindow}=require('electron');
 const assert=require('node:assert/strict');
 const path=require('node:path');
+const fs=require('node:fs'),os=require('node:os');
+app.setPath('userData',fs.mkdtempSync(path.join(os.tmpdir(),'notchdeck-ui-test-')));
+app.on('window-all-closed',()=>{});
 app.disableHardwareAcceleration();
 const watchdog=setTimeout(()=>{console.error('UI smoke test timed out');app.exit(1)},45000);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
