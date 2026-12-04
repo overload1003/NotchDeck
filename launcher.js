@@ -5,7 +5,7 @@ async function appLauncherPanel(p){
  const filters=el('div','launcher-filters'),status=el('p','widget-message','Loading apps from Windows…'),list=el('div','launcher-list');
  let data={apps:[],pins:[],recent:[]},filter='all',busy=false,chosen=0,buttons=[];
  p.append(search,filters,status,list);
- const refreshButton=button('Refresh apps',()=>load(true)),clearButton=button('Clear recent',()=>perform(async()=>{data=await invoke('launcher-clear-recent');draw()}));group(p,refreshButton,clearButton);
+ const refreshButton=button('Refresh apps',()=>load(true)),clearButton=button('Clear recent',()=>perform(async()=>{data=await invoke('launcher-clear-recent');draw()}));group(p,refreshButton,clearButton,button('Add app tiles in Settings',()=>window.deck.settings()));
  async function perform(fn){if(busy)return;busy=true;try{await fn()}catch(e){if(stillOpen(id,p))status.textContent=e.message||String(e)}finally{busy=false}}
  async function load(force=false){await perform(async()=>{status.textContent='Loading apps from Windows…';data=await invoke('launcher-list',force);if(stillOpen(id,p))draw()})}
  function select(i,scroll=false){chosen=Math.max(0,Math.min(i,buttons.length-1));buttons.forEach((b,j)=>b.classList.toggle('selected',j===chosen));if(scroll)buttons[chosen]?.scrollIntoView({block:'nearest'})}
