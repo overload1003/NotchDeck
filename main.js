@@ -28,13 +28,14 @@ function setMode(m,force=false){if(!win||win.isDestroyed())return;if(m===mode&&!
 function apply(){win.setContentProtection(!config.stream);if(config.show==='off')setMode('hidden',true);else if(config.show==='always')setMode('preview',true);else setMode('hidden',true);}
 function reveal(){if(config.show==='off')return;closeBlock=0;holdUntil=Date.now()+1200;lastInside=Date.now();setMode('expanded');}
 function tick(){if(!win||config.show==='off')return;const p=screen.getCursorScreenPoint(),d=display().bounds,c=d.x+d.width/2,now=Date.now(),x=Math.abs(p.x-c),y=p.y-d.y;
-  const near=x<=190&&y>=0&&y<=55, hover=x<=49&&y>=0&&y<=16;
+  // Match the compact silhouette (56px plus its shoulders, 10px deep).
+  const near=x<=190&&y>=0&&y<=55, hover=x<=34&&y>=0&&y<=10;
   const inside=x<=Math.min(deckWidth()/2,d.width/2)&&y>=0&&y<=Math.min(panelHeight(),d.height);
   if(!near)closeBlock=0;
   if(mode==='expanded'){if(inside)lastInside=now;else if(now-lastInside>320&&now>holdUntil){win.blur();setMode(config.show==='always'||near?'preview':'hidden');}return;}
   if(closeBlock)return;
   if(mode==='hidden'&&near){setMode('preview');return;}
-  if(mode==='preview'){if(hover&&now-previewAt>=130){lastInside=now;holdUntil=now+300;setMode('expanded');}else if(!near&&config.show!=='always')setMode('hidden');}
+  if(mode==='preview'){if(hover&&now-previewAt>=Math.min(config.appearance.speed,180)){lastInside=now;holdUntil=now+300;setMode('expanded');}else if(!near&&config.show!=='always')setMode('hidden');}
 }
 function cpu(){let idle=0,total=0;for(const c of os.cpus()){idle+=c.times.idle;total+=Object.values(c.times).reduce((a,b)=>a+b,0)}const prev=previousCPU;previousCPU={idle,total};return prev&&total>prev.total?Math.round(100*(1-(idle-prev.idle)/(total-prev.total))):null;}
 function state(){return {config,mode,displays:screen.getAllDisplays().map((d,i)=>({id:String(d.id),label:`Display ${i+1} - ${d.size.width} x ${d.size.height}${d.id===screen.getPrimaryDisplay().id?' (main)':''}`})),timerEnd};}
