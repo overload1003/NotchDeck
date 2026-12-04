@@ -1,12 +1,12 @@
 {
   "name": "notch-deck",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Custom Windows desktop notch",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build:win": "npm run check && powershell.exe -NoProfile -NonInteractive -Command \"& { Get-Content -Raw audio-v13.ps1 | ForEach-Object { & ([ScriptBlock]::Create($_)) -Action Validate } }\" && node build-windows.js",
-    "check": "node --check settings.js && node --check renderer.js && node --check updater-main.js && node --check main.js && node --check v13-main.js && node --check v13.js && node --check release-main.js && node --check preload.js && node --check layout.js && node --check controls.js && node --check widgets.js && node --check release.js && node --check discord-main.js"
+    "check": "node --check settings.js && node --check renderer.js && node --check updater-main.js && node --check main.js && node --check v13-main.js && node --check v13.js && node --check release-main.js && node --check preload.js && node --check layout.js && node --check controls.js && node --check widgets.js && node --check release.js && node --check discord-main.js && node --check launcher-main.js && node --check launcher.js"
   },
   "devDependencies": {
     "electron": "45.6.1",
