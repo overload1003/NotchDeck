@@ -6,7 +6,7 @@ html,body{height:100%;width:100%;background:transparent;font-family:'Segoe UI',A
 #shell::before,#shell::after{content:'';position:absolute;top:0;width:var(--shoulder);height:var(--shoulder);pointer-events:none;transition:width .32s var(--ease),height .32s var(--ease)}
 #shell::before{right:100%;background:radial-gradient(circle at 0 100%,transparent calc(var(--shoulder) - .45px),var(--ink) var(--shoulder))}
 #shell::after{left:100%;background:radial-gradient(circle at 100% 100%,transparent calc(var(--shoulder) - .45px),var(--ink) var(--shoulder))}
-body.preview #shell{width:56px;height:8px;opacity:1;--shoulder:4px}
+body.preview #shell{width:56px;height:12px;opacity:1;--shoulder:6px}
 body.expanded #shell{width:calc(100% - 32px);height:268px;border-radius:0 0 30px 30px;opacity:1;--shoulder:16px}
 #notch{position:absolute;top:0;left:50%;width:calc(100vw - 32px);height:268px;transform:translateX(-50%) translateY(-6px) scale(.98);background:none;border-radius:inherit;overflow:hidden;animation:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .24s var(--ease),visibility 0s linear .15s;padding:0 16px 16px}
 #shell{clip-path:none}body.expanded #notch{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1);transition:opacity .16s ease .075s,transform .28s var(--ease),visibility 0s}
@@ -59,16 +59,16 @@ body.expanded #shell,#notch{height:var(--deck-height)}
 /* V1.2.2: Keep the proximity preview shallow and prevent deck-content flashes.
    Only the shell silhouette is visible before the full expansion. */
 #shell{transition-timing-function:cubic-bezier(.22,.75,.25,1),cubic-bezier(.22,.75,.25,1),cubic-bezier(.22,.75,.25,1),ease}
-body.hidden #shell{--shoulder:4px}
+body.hidden #shell{--shoulder:6px}
 body.hidden #shellClip,body.preview #shellClip{visibility:hidden;pointer-events:none}
 body.hidden #notch,body.preview #notch{visibility:hidden;opacity:0;pointer-events:none;transition:none}
 body.expanded #shellClip{visibility:visible}
 
-/* V1.2.4: the compact notch is a fixed-size shape that slides out of the
-   top of the viewport, instead of growing down from a zero-sized box. */
-#shell{top:0;transform-origin:top center;transform:translateY(0);transition-property:width,height,border-radius,opacity,transform;transition-duration:var(--duration),var(--duration),var(--duration),160ms,160ms;transition-timing-function:var(--ease),var(--ease),var(--ease),ease,cubic-bezier(.2,.7,.25,1)}
-body.hidden #shell,body.preview #shell{width:56px;height:8px;border-radius:0 0 8px 8px;--shoulder:4px}
-body.hidden #shell{transform:translateY(-8px);opacity:0}
-body.preview #shell{transform:translateY(0);opacity:1;transition-duration:0ms,0ms,0ms,100ms,160ms}
-body.hidden #shell::before,body.hidden #shell::after,body.preview #shell::before,body.preview #shell::after{transition-duration:0ms}
-body.expanded #shell{transform:translateY(0)}
+/* V1.2.5: retain the original 56 x 12 px compact silhouette.
+   Reveal by scaling only its depth from the top edge. The shell and its
+   concave shoulders share the same transform, so no part can detach or
+   travel below the final compact height during hidden-to-preview motion. */
+#shell{top:0;transform-origin:50% 0;transform:scaleY(1);transition-property:width,height,border-radius,opacity,transform;transition-duration:var(--duration),var(--duration),var(--duration),0ms,160ms;transition-timing-function:cubic-bezier(.22,.75,.25,1),cubic-bezier(.22,.75,.25,1),cubic-bezier(.22,.75,.25,1),linear,cubic-bezier(.2,.7,.25,1)}
+body.hidden #shell,body.preview #shell{width:56px;height:12px;border-radius:0 0 9px 9px;--shoulder:6px;opacity:1}
+body.hidden #shell{transform:scaleY(0)}
+body.preview #shell,body.expanded #shell{transform:scaleY(1)}
