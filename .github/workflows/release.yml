@@ -1,6 +1,13 @@
 name: Windows release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'build-windows.js'
+      - 'update-feed.txt'
+      - '.github/workflows/release.yml'
 permissions:
   contents: write
 concurrency:
