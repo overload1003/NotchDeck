@@ -1,0 +1,42 @@
+name: Publish approved v1.2.0 release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v1.2.0.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Validate and publish the existing release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v1.2.0
+          expected_commit=380bc6082ccb9c525465c6a5f563d4a30aba944b
+          releases=$(gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100")
+          matches=$(jq -c --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]' <<< "$releases")
+          if [[ $(jq 'length' <<< "$matches") != 1 ]]; then
+            echo "Expected exactly one release for $tag; refusing to publish."
+            exit 1
+          fi
+          release=$(jq -c '.[0]' <<< "$matches")
+          if [[ $(jq -r '.target_commitish' <<< "$release") != "$expected_commit" ]]; then
+            echo "Release target differs from the reviewed build; refusing to publish."
+            exit 1
+          fi
+          for asset in NotchDeck-Setup-1.2.0-x64.exe NotchDeck-Setup-1.2.0-x64.exe.blockmap latest.yml; do
+            jq -e --arg name "$asset" '[.assets[] | select(.name == $name and .state == "uploaded" and .size > 0)] | length == 1' <<< "$release" >/dev/null
+          done
+          if [[ $(jq -r '.draft' <<< "$release") == false ]]; then
+            echo "$tag is already published."
+            exit 0
+          fi
+          id=$(jq -r '.id' <<< "$release")
+          gh api --method PATCH "repos/$GH_REPO/releases/$id" -F draft=false -f make_latest=true --jq '{tag_name,draft,html_url}'
