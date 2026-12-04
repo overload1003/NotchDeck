@@ -1,0 +1,26 @@
+NOTCH DECK 1.1.1 - INSTALLATION EDITION (Windows x64)
+
+1. Extract every file in this ZIP into a writable folder.
+2. Right-click the old Notch Deck tray icon and select Quit.
+3. Double-click Install-Notch-Deck.bat. No administrator terminal is required.
+4. The script downloads Electron and the installer builder if necessary, builds
+   the installer, and opens the setup wizard. Complete the wizard.
+5. Open Notch Deck from the Start menu or desktop shortcut. Ctrl+Shift+Space
+   opens the deck. The installed application runs without Node.js or the ZIP.
+
+The reusable installer is dist\NotchDeck-Setup-1.1.1-x64.exe. It includes the
+Electron runtime. You can copy this file to another compatible Windows PC.
+You can remove the extracted build folder after installation, but save the
+installer elsewhere if you want to reuse it.
+
+Existing data: %APPDATA%\notch-deck is unchanged. The installer is per-user;
+Settings > Behaviour > Start with Windows uses the installed executable.
+Uninstall through Windows Settings > Apps > Installed apps > Notch Deck.
+Uninstall keeps user data; remove that folder manually only if you want to
+permanently erase the saved settings, notes, file shelf and other saved data.
+
+The installer is unsigned and may trigger Windows SmartScreen. Only proceed
+if you trust the source. No automatic update service is included. The ZIP is
+source plus a one-click builder, not a precompiled installer. Building requires
+internet access and Node.js, which is already installed on your PC. Windows
+installation and launch have not been tested in the build preparation environment.

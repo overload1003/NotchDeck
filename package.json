@@ -1,0 +1,54 @@
+{
+  "name": "notch-deck",
+  "version": "1.1.1",
+  "description": "Custom Windows desktop notch",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "node build-windows.js"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.notchdeck.desktop",
+    "productName": "Notch Deck",
+    "asar": true,
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "*.ps1",
+      "tray.png",
+      "app.ico",
+      "package.json",
+      "!build-windows.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "app.ico",
+      "artifactName": "NotchDeck-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Notch Deck",
+      "uninstallDisplayName": "Notch Deck",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "installer.nsh"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "electronUpdaterCompatibility": ">=2.16"
+  },
+  "author": "Notch Deck",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

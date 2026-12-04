@@ -1,0 +1,5 @@
+NOTCH DECK 1.1.1 - RELEASE HOSTING
+
+Feed: https://github.com/overload1003/NotchDeck/releases/latest/download/
+
+The GitHub Actions Windows release workflow builds a draft release. Review the installer, blockmap, and latest.yml, then publish the draft. Install the first feed-enabled build manually. Future stable releases can be downloaded through Settings > Updates. Installers are unsigned; protect the GitHub account with MFA. Do not publish credentials or user data.
