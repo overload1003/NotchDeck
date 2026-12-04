@@ -1,12 +1,13 @@
 {
   "name": "notch-deck",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "description": "Custom Windows desktop notch",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "npm run check && powershell.exe -NoProfile -NonInteractive -Command \"& { Get-Content -Raw audio-v13.ps1 | ForEach-Object { & ([ScriptBlock]::Create($_)) -Action Validate } }\" && node build-windows.js",
-    "check": "node --check settings.js && node --check renderer.js && node --check updater-main.js && node --check main.js && node --check v13-main.js && node --check v13.js && node --check release-main.js && node --check preload.js && node --check layout.js && node --check controls.js && node --check widgets.js && node --check release.js && node --check discord-main.js && node --check launcher-main.js && node --check launcher.js && node app-tiles.test.js"
+    "build:win": "npm run check && npm run test:ui && powershell.exe -NoProfile -NonInteractive -Command \"& { Get-Content -Raw audio-v13.ps1 | ForEach-Object { & ([ScriptBlock]::Create($_)) -Action Validate } }\" && node build-windows.js",
+    "check": "node --check settings.js && node --check renderer.js && node --check updater-main.js && node --check main.js && node --check v13-main.js && node --check v13.js && node --check release-main.js && node --check preload.js && node --check layout.js && node --check controls.js && node --check widgets.js && node --check release.js && node --check discord-main.js && node --check launcher-main.js && node --check launcher.js && node app-tiles.test.js && node --check ui-kit.js && node --check ui-fixtures.test.js && node --check ui-smoke.test.js",
+    "test:ui": "electron ui-smoke.test.js"
   },
   "devDependencies": {
     "electron": "45.6.1",
