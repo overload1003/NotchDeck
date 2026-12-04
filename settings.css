@@ -8,3 +8,5 @@ main{max-width:1250px;padding:26px 30px}body{background:#101114}.tag{color:#83cf
 
 /* V1.2.3 update feedback */
 .update-success{margin:16px 0;padding:18px;border:1px solid #395846;border-radius:12px;background:#18271e}.success-heading{font-size:18px;font-weight:650;color:#a7e1b8}.update-success p{margin:7px 0 14px}.update-success ul{margin:8px 0 0;padding-left:20px;color:#c4d1c8;font-size:13px;line-height:1.7}.update-stage{margin-top:12px;font-size:12px;color:#a9aab1;line-height:1.5}
+
+#storeSearch{width:100%;margin:10px 0}#storeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.store-card{display:flex;flex-direction:column;gap:8px;min-width:0;background:#131518;border:1px solid #30353a;border-radius:12px;padding:13px}.store-head{display:flex;align-items:center;gap:10px}.store-head .tile-icon{font-size:25px;color:#83cf9a}.store-label{min-width:0}.store-card .sub{flex:1;margin:0}.store-card button{margin-top:auto}.store-card select{width:100%}@media(max-width:780px){#storeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){#storeGrid{grid-template-columns:1fr}}
