@@ -1,12 +1,12 @@
 {
   "name": "notch-deck",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Custom Windows desktop notch",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build:win": "npm run check && node build-windows.js",
-    "check": "node --check settings.js && node --check renderer.js"
+    "check": "node --check settings.js && node --check renderer.js && node --check updater-main.js"
   },
   "devDependencies": {
     "electron": "45.6.1",
