@@ -1,0 +1,17 @@
+/* App launcher uses Windows Start-menu entries, not arbitrary commands. */
+async function appLauncherPanel(p){
+ const id='launcher';p.replaceChildren();
+ const search=el('input','launcher-search');search.type='search';search.placeholder='Search installed apps…';search.setAttribute('aria-label','Search installed apps');search.autocomplete='off';
+ const filters=el('div','launcher-filters'),status=el('p','widget-message','Loading apps from Windows…'),list=el('div','launcher-list');
+ let data={apps:[],pins:[],recent:[]},filter='all',busy=false,chosen=0,buttons=[];
+ p.append(search,filters,status,list);
+ const refreshButton=button('Refresh apps',()=>load(true)),clearButton=button('Clear recent',()=>perform(async()=>{data=await invoke('launcher-clear-recent');draw()}));group(p,refreshButton,clearButton);
+ async function perform(fn){if(busy)return;busy=true;try{await fn()}catch(e){if(stillOpen(id,p))status.textContent=e.message||String(e)}finally{busy=false}}
+ async function load(force=false){await perform(async()=>{status.textContent='Loading apps from Windows…';data=await invoke('launcher-list',force);if(stillOpen(id,p))draw()})}
+ function select(i,scroll=false){chosen=Math.max(0,Math.min(i,buttons.length-1));buttons.forEach((b,j)=>b.classList.toggle('selected',j===chosen));if(scroll)buttons[chosen]?.scrollIntoView({block:'nearest'})}
+ function open(a){perform(async()=>{await invoke('launcher-open',a.id);if(stillOpen(id,p)){closePanel();window.deck.collapse()}})}
+ function draw(){if(!stillOpen(id,p))return;filters.replaceChildren();for(const [key,label] of [['all','All apps'],['pins','Favourites'],['recent','Recent']]){const b=button(label,()=>{filter=key;chosen=0;draw()});b.classList.toggle('active',filter===key);filters.append(b)}const map=new Map(data.apps.map(a=>[a.id,a]));let rows=filter==='all'?data.apps: (filter==='pins'?data.pins:data.recent).map(x=>map.get(x)).filter(Boolean);const q=search.value.trim().toLowerCase();rows=rows.filter(a=>a.name.toLowerCase().includes(q));if(filter==='all')rows=[...rows].sort((a,b)=>Number(data.pins.includes(b.id))-Number(data.pins.includes(a.id))||a.name.localeCompare(b.name));list.replaceChildren();buttons=[];status.textContent=rows.length+' apps · Enter to open · ↑ ↓ to select';for(const a of rows){const row=el('div','launcher-row'),openButton=button('',()=>open(a)),icon=el('span','launcher-icon',a.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()),label=el('span','launcher-name',a.name),pinned=data.pins.includes(a.id),pin=button(pinned?'★':'☆',()=>perform(async()=>{data=await invoke('launcher-pin',a.id);draw()}));openButton.className='launcher-open';openButton.append(icon,label);openButton.title=a.name;pin.className='launcher-pin';pin.title=pinned?'Remove from favourites':'Add to favourites';pin.setAttribute('aria-label',pin.title+' — '+a.name);pin.setAttribute('aria-pressed',String(pinned));row.append(openButton,pin);list.append(row);buttons.push(openButton)}if(!rows.length)widgetMessage(list,filter==='pins'?'Star an app to add it to your favourites.':filter==='recent'?'Apps you open here will appear in Recent.':'No matching apps.');select(chosen)}
+ search.oninput=()=>{chosen=0;draw()};search.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(chosen+(e.key==='ArrowDown'?1:-1),true)}else if(e.key==='Enter'){e.preventDefault();buttons[chosen]?.click()}};search.focus();await load();
+}
+controlPanels.launcher=appLauncherPanel;
+$('appLauncher').onclick=()=>widgetPanel('launcher');
