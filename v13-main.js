@@ -28,6 +28,7 @@ function setupV13(getWin,isExpanded,getConfig,record){
  handle('ssh-remove',async id=>(await change(d=>{d.ssh=d.ssh.filter(x=>x.id!==id)})).ssh);
  handle('ssh-connect',async id=>{const a=item((await read()).ssh,id);const exe=a.kind==='netbird'?'netbird.exe':'ssh.exe',args=a.kind==='netbird'?['ssh',a.user+'@'+a.host]:['-p',String(a.port),a.user+'@'+a.host];if(!await confirm('Connect to server','Connect to '+a.name+'?',exe+' '+args.join(' ')))return false;try{return await launch('wt.exe',[exe,...args])}catch{return launch(exe,args)}});
  handle('terminal-cmd',async()=>{try{return await launch('wt.exe',['cmd.exe'])}catch{return launch('cmd.exe',[])}});
+ handle('notification-settings',()=>{winOnly();return shell.openExternal('ms-settings:notifications')});
  handle('audio-settings',async kind=>{winOnly();if(!['mixer','devices','microphone'].includes(kind))throw Error('Invalid settings page.');return shell.openExternal({mixer:'ms-settings:apps-volume',devices:'ms-settings:sound',microphone:'ms-settings:privacy-microphone'}[kind])});
  async function audio(action='List',payload={}){const script=await fs.readFile(path.join(__dirname,'audio-v13.ps1'),'utf8');const encoded=Buffer.from(JSON.stringify(payload),'utf8').toString('base64');return JSON.parse(await ps('& {\n'+script+'\n} -Action '+action+" -Payload '"+encoded+"'"))}
  handle('audio-list',()=>audio());
